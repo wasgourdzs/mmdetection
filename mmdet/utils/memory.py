@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from functools import wraps
 
 import torch
+from mmengine.device.utils import is_musa_available
 from mmengine.logging import MMLogger
 
 
@@ -143,7 +144,10 @@ class AvoidOOM:
                     return func(*args, **kwargs)
 
                 # Clear cache and retry
-                torch.cuda.empty_cache()
+                if is_musa_available():
+                    torch.musa.empty_cache()
+                else:
+                    torch.cuda.empty_cache()
                 with _ignore_torch_cuda_oom():
                     return func(*args, **kwargs)
 

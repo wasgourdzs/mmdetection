@@ -83,8 +83,9 @@ class TestInferenceBenchmark(unittest.TestCase):
         self.max_iter = 10
         self.log_interval = 5
 
-    @unittest.skipIf(not torch.cuda.is_available(),
-                     'test requires GPU and torch+cuda')
+    @unittest.skipIf(not torch.cuda.is_available()
+                     and not torch.cuda.is_available(),
+                     'test requires GPU and torch+cuda+musa')
     def test_init_and_run(self):
         checkpoint_path = os.path.join(tempfile.gettempdir(), 'checkpoint.pth')
         torch.save(ToyDetector().state_dict(), checkpoint_path)
